@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
 import { RootState } from '../../store/store';
 import { client } from '../../apollo/client';
-import { Todo, GetTodosInput, GetTodosData, TodosCountData } from '../../types/todo';
+import { Todo, GetTodosInput, GetTodosData, TodosCountData, GetTodosForMonthInput } from '../../types/todo';
 import { GET_TODOS } from '../../graphql/queries/getTodos';
 import { GET_TODOS_COUNT } from '../../graphql/queries/todosCount';
+import { GET_TODOS_FOR_MONTH } from '../../graphql/queries/getCalendarTodos';
 
 export interface TodosState {
   todos: Todo[];
@@ -43,7 +44,7 @@ export const fetchTodosCount = createAsyncThunk<TodosCountData, void, { state: R
         query: GET_TODOS_COUNT,
       });
       return data;
-    } catch (error) {
+    } catch {
       return rejectWithValue('Failed to fetch todos count');
     }
   }
@@ -62,8 +63,28 @@ export const fetchTodos = createAsyncThunk<
         variables: params,
       });
       return data.tasks;
-    } catch (error) {
+    } catch {
       return rejectWithValue('Failed to fetch todos');
+    }
+  }
+);
+
+export const fetchTodosForMonth = createAsyncThunk<
+  Todo[], // Return type
+  GetTodosForMonthInput,
+  { state: RootState } // Thunk API config
+>(
+  'todos/fetchTodosForMonth',
+  async (params: GetTodosForMonthInput, { rejectWithValue }) => {
+    try {
+      const { data } = await client.query<GetTodosData>({
+        query: GET_TODOS_FOR_MONTH,
+        variables: params,
+      });
+      return data.tasks;
+    } catch (error) {
+      console.error('Error fetching todos for the month:', error);
+      return rejectWithValue('Failed to fetch todos for the month');
     }
   }
 );
@@ -97,7 +118,7 @@ const todoSlice = createSlice({
       state.filter = action.payload;
       state.filteredTodos = applyFilter(state.todos, state.filter);
     },
-    editTodo: (state, action: PayloadAction<{ id: string; title: string; description: string; dueOn: string | null }>) => {
+    editTodo: (state, action: PayloadAction<{ id: string; title: string; description: string; dueOn: string }>) => {
       const todo = state.todos.find(todo => todo.id === action.payload.id);
       if (todo) {
         todo.title = action.payload.title;

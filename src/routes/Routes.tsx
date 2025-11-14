@@ -5,6 +5,7 @@ import LoginPageRoute from './LoginPageRoute'
 import SignUpPageRoute from './SignUpPageRoute'
 import ProtectedRoute from './ProtectedRoute'
 import Error from '../pages/Error'
+import Calendar from '../pages/Calendar'
 
 // USER PAGES
 import Dashboard from '../pages/Dashboard'
@@ -32,6 +33,14 @@ function Routes() {
                     element={
                       <ProtectedRoute>
                         <Dashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                   <Route
+                    path="/calendar"
+                    element={
+                      <ProtectedRoute>
+                        <Calendar />
                       </ProtectedRoute>
                     }
                   />

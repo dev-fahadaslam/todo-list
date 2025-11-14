@@ -34,13 +34,13 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo }) => {
     dispatch(fetchTodosCount());
     dispatch(fetchTodos({status: validFilter, page: currentPage, perPage: 10}));
     }
-  }, [isDeleted]);
+  }, [isDeleted, dispatch, validFilter, currentPage]);
 
   const handleToggleStatus = async () => {
     try {
       await updateTodoStatus(todo.id, todo.status == 'pending' ? 'completed' : 'pending');
       dispatch(fetchTodosCount());
-    } catch (error) {
+    } catch {
       setIsMenuOpen(false);
     }
   };
@@ -196,11 +196,11 @@ export default function TodoCard() {
 
   useEffect(() => {
     dispatch(fetchTodos({ status: validFilter, page: currentPage, perPage: itemsPerPage }));
-  }, [currentPage, itemsPerPage]);
+  }, [currentPage, itemsPerPage, dispatch, validFilter]);
 
   useEffect(() => {
     dispatch(fetchTodosCount());
-  }, [])
+  }, [dispatch])
 
   const handlePageChange = (page: number) => {
     if (page > 0 && page <= totalPages) {

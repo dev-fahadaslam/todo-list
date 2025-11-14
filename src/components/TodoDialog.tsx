@@ -73,7 +73,7 @@ export function TodoDialog({
       dispatch(fetchTodosCount());
       dispatch(fetchTodos({ status: validFilter, page: currentPage, perPage: 10 }));
     }
-  }, [isCreated]);
+  }, [isCreated, dispatch, validFilter, currentPage]);
 
   const validateInputs = () => {
     if (!todoTitle.trim()) {

@@ -10,8 +10,6 @@ mutation UpdateTask($input: UpdateTaskInput!) {
         status
         dueOn
       }
-      success
-      error
     }
   }
 `;

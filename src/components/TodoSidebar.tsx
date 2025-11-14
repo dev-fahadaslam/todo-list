@@ -29,6 +29,7 @@ import profile from "../assets/profile.png";
 import { selectCurrentUser } from '../features/user/userSlice';
 import useAuth from '../hooks/useAuth';
 import { RootState } from '../store/store';
+import { CalendarIcon } from 'lucide-react';
 
 function TodoSidebar() {
   const navigate = useNavigate();
@@ -57,6 +58,10 @@ function TodoSidebar() {
           <SidebarItem onClick={() => handleNavigation('/dashboard')}>
             <HomeIcon />
             <SidebarLabel>{t('dashboard')}</SidebarLabel>
+          </SidebarItem>
+          <SidebarItem onClick={() => handleNavigation('/calendar')}>
+            <CalendarIcon />
+            <SidebarLabel>{t('calendar')}</SidebarLabel>
           </SidebarItem>
         </SidebarSection>
       </SidebarHeader>

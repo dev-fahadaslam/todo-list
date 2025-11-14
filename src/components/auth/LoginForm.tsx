@@ -23,8 +23,9 @@ export default function LoginForm() {
                     await login(values.email, values.password);
                     toast.success('Login successful');
                     navigate('/');
-                } catch (error: any) {
-                    toast.error(error.message || 'An error occurred during login');
+                } catch (error) {
+                    const errorMessage = error instanceof Error ? error.message : 'An error occurred during login';
+                    toast.error(errorMessage);
                 } finally {
                     setSubmitting(false);
                 }

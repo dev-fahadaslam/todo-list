@@ -79,3 +79,8 @@ export interface UpdateTodoStatusResponse {
         errors: string[];
     };
 }
+
+export interface GetTodosForMonthInput {
+    userId: string;
+    date: string;
+  }

@@ -40,7 +40,7 @@ function TodoSelect({ value, onChange }: { value: string; onChange: (value: stri
   useEffect(() => {
     dispatch(setValidFilter(value));
     dispatch(fetchTodos({ status: value, page: currentPage, perPage: 10 }));
-  }, [dispatch, value]);
+  }, [dispatch, value, currentPage]);
 
   return (
     <Field>

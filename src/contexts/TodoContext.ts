@@ -5,7 +5,7 @@ export interface TodoContextType {
   createTodo: (todoInput: CreateTaskInput) => Promise<Todo | undefined>;
   deleteTodo: (id: string) => Promise<boolean | undefined>;
   updateTodo: (todoInput: Partial<Todo> & { id: string }) => Promise<Todo | undefined>;
-  updateTodoStatus: (id: string, status: string) => Promise<any | undefined>;
+  updateTodoStatus: (id: string, status: string) => Promise<Todo | undefined>;
 }
 
 export const TodoContext = createContext<TodoContextType>({

@@ -33,8 +33,9 @@ function SignupForm() {
                         await signup(name, email, password, passwordConfirmation)
                         toast.success('Signup successful')
                         navigate('/login')
-                    } catch (error: any) {
-                        toast.error(error.message)
+                    } catch (error) {
+                        const errorMessage = error instanceof Error ? error.message : 'An error occurred during signup';
+                        toast.error(errorMessage);
                     } finally {
                         setSubmitting(false)
                     }

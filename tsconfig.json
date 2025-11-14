@@ -13,7 +13,7 @@
     "paths": {
         "@/*": ["src/*"]
     },
-    "types": ["cypress", "node"]
-},
-"include": ["cypress/**/*.ts", "cypress/**/*.js"]
+    "types": ["node"]
+  },
+  "include": []
 }
